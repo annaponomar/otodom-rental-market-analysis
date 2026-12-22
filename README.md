@@ -44,7 +44,7 @@ Analysis covers rental asking prices, supply concentration across cities, and pr
 </p>
 
 <p align="center">
-  <img src="images/Listing%20by%20announcement%20type%20%20.png" alt="Listings by announcement type" width="55%"/>
+  <img src="images/Listing%20by%20announcement%20type%20%20.png" alt="Listings by announcement type" width="35%"/>
 </p>
 
 - **Price distribution:** Core supply clusters between 1,500 and 5,000 PLN/month (peak around 2,500–3,500 PLN), with an upper tail past 15,000–20,000 PLN driven by large or high-spec units.
@@ -54,7 +54,7 @@ Analysis covers rental asking prices, supply concentration across cities, and pr
 ### 2. Geographic Pricing Tiers
 
 <p align="center">
-  <img src="images/top%2010%20median%20price.png" alt="Top 10 cities by median rent" width="85%"/>
+  <img src="images/top%2010%20median%20price.png" alt="Top 10 cities by median rent" width="75%"/>
 </p>
 <p align="center">
   <img src="images/top%2010%20price%20m2%20.png" alt="Top 10 cities by median price per m²" width="85%"/>
