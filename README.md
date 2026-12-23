@@ -1,15 +1,15 @@
 # Otodom Rental Market Analysis
 
 ## Business Problem & Objective
-Raw rental listings on Otodom are a classic pricing trap: duplicates, missing czynsz/utilities, tail-end luxury outliers, and uneven liquidity across cities distort naive averages and PLN/m² comparisons. For property managers, agencies, investors, and market analysts, decisions built on uncleaned portal feeds misprice units and misallocate acquisition budgets.
+Raw rental listings on Otodom are a classic pricing trap: duplicates, missing utilities, tail-end luxury outliers, and uneven liquidity across cities distort naive averages and PLN/m² comparisons. For property managers, agencies, investors, and market analysts, decisions built on uncleaned portal feeds misprice units and misallocate acquisition budgets.
 
-This end-to-end pipeline (BigQuery SQL → Python → Tableau Public) turns 5,074 raw scraped offers into 4,524 outlier-resistant market benchmarks (medians, segment matrices, and correlation tests) to answer three commercial questions:
+This end-to-end pipeline (BigQuery SQL → Python → Tableau Public) made to answer on three commercial questions:
 - **Pricing & unit economics:** calibrate asking rents and PLN/m² by city, area bucket, room count, and floor tier—without letting luxury tails skew the baseline.
 - **Market prioritization:** separate deep, liquid hubs (Warsaw, Kraków, Wrocław) from thin cities where small sample sizes inflate variance.
 - **Supply & sourcing strategy:** audit Business vs. Private share and price spreads to spot where agency competition dominates or direct sourcing is scarce.
 
 ## Data Collection & Raw Schema
-Listings were scraped from **Otodom** using a Chrome browser extension (rather than a custom scraper), exported locally as a flat file, and manually uploaded into Google BigQuery (otodom-project-507812.otodom_raw.otodom_raw_1) — **5,074 raw rows** before cleaning.
+Listings were scraped from **Otodom** using a Chrome browser extension, exported locally as a flat file, and manually uploaded into Google BigQuery — **5,074 raw rows** before cleaning.
 
 *Raw export snapshot (before cleaning): mixed string/numeric formats in prices and area, missing Additional_payment, room ranges, Polish floor labels (suterena, parter, X piętro), and unparsed comma-separated addresses.*
 
@@ -20,12 +20,12 @@ Raw listings (5,074 rows) were cleaned and reshaped in BigQuery into an analytic
 - Deduplication by listing URL and final row-level deduplication.
 - Extraction of numeric values from area, base rent, and additional fees, then summing base rent and missing-fee-imputed additional charges into total monthly rent (which can understate actual monthly costs when extra charges are omitted).
 - Removal of extreme area and total rent outliers using 1st- and 99th-percentile bounds computed from the dataset.
-- Parsing address strings from the right to separate city, county (powiat), and voivodeship using Polish administrative suffix rules, noting that non-standard addresses are a weak spot of this approach.
-- Standardizing room counts (excluding range values), mapping floor labels to a numeric scale (excluding unmatched labels), and grouping announcement types into Business, Private, and Missing.
+- Parsing address strings from the right to separate city, county (powiat), and voivodeship using Polish administrative suffix rules.
+- Standardizing room counts, mapping floor labels to a numeric scale, and grouping announcement types into Business, Private, and Missing.
 
 ## Exploratory Analysis & Visualization (Python)
 
-After exporting the cleaned dataset (4,524 rows), analysis and visualization were carried out in Python using Pandas, NumPy, Seaborn, Matplotlib, and SciPy.
+After exporting the cleaned dataset, analysis and visualization were carried out in Python using Pandas, NumPy, Seaborn, Matplotlib, and SciPy.
 
 - Calculated price per square meter and grouped listings into area brackets, floor bands, and room buckets.
 - Built median summary and pivot tables across cities (filtering to cities with more than 30 offers), area ranges, room counts, floor levels, and announcement types, including offer counts and price-per-m² breakdowns.
@@ -34,7 +34,7 @@ After exporting the cleaned dataset (4,524 rows), analysis and visualization wer
 
 ## Results & Key Findings
 
-Analysis covers rental asking prices, supply concentration across cities, and pricing sensitivity to size, layout, floor elevation, and seller channel across 4,524 cleaned Otodom listings. Note that missing additional fees were imputed as 0 in total monthly rent, which can slightly understate actual tenant costs where utilities or administrative charges apply off-listing.
+Analysis covers rental asking prices, supply concentration across cities, and pricing sensitivity to size, layout, floor elevation, and seller channel across listings. Note that missing additional fees were imputed as 0 in total monthly rent, which can slightly understate actual tenant costs where utilities or administrative charges apply off-listing.
 
 ### 1. Market Overview & Supply Concentration
 
@@ -94,12 +94,10 @@ Analysis covers rental asking prices, supply concentration across cities, and pr
 - **Floor vs. total rent:** Weak but statistically significant lift (Pearson r = 0.141, p = 4.13 × 10⁻²¹; Spearman ρ = 0.167, p = 2.75 × 10⁻²⁹).
 - **Area vs. unit rate:** Price per m² declines with apartment size (Pearson r = -0.113, p = 3.19 × 10⁻¹⁴; Spearman ρ = -0.258, p = 6.99 × 10⁻⁷⁰); part of this effect is mechanical because total rent is divided by area.
 
-### Commercial Takeaway
-Benchmark Warsaw separately from regional hubs, treat per-m² comparisons as layout-sensitive, and avoid reading channel spreads as causal without controlling for unit size and building attributes.
 
 ## Interactive Dashboard (Tableau Public)
 
-At the final stage of the project, the cleaned dataset was published as an interactive **Tableau Public** dashboard combining KPI cards, a Poland map, city rankings, quartiles/box plots, floor-level medians, scatter correlation, and seller-type mix[cite: 10].
+At the final stage of the project, the cleaned dataset was published as an interactive **Tableau Public** dashboard combining KPI cards, a Poland map, city rankings, quartiles/box plots, floor-level medians, scatter correlation, and seller-type mix.
 
 > **Live view:** [Poland Rental Market Overview on Tableau Public](https://public.tableau.com/views/OtodomProject/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
